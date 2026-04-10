@@ -10,3 +10,5 @@ reports/
 .auth/
 *.zip
 .env
+allure-results
+allure-report

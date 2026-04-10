@@ -22,12 +22,20 @@ export default defineConfig({
   retries: 1,                // reintenta 1 vez si falla
   reporter: [
     ['html', { outputFolder: 'reports/html', open: 'never' }],
-    ['list']                 // también muestra en consola
+    ['list'],                 // también muestra en consola
+    ['allure-playwright', {       
+      outputFolder: 'allure-results',
+      environmentInfo: {
+        Environment: 'Staging',
+        Base_URL:     process.env.BASE_URL ?? 'not set',
+        Browser:      'Chromium'
+  } 
+    }]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://rahulshettyacademy.com',   // URL base para todos los tests
+    baseURL: process.env.BASE_URL ?? 'https://rahulshettyacademy.com',   // URL base para todos los tests
     screenshot: 'only-on-failure',     // captura si falla
     video: 'retain-on-failure',        // video si falla
     trace: 'on-first-retry',           // trace para debug

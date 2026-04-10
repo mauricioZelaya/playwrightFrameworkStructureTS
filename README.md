@@ -5,9 +5,10 @@
 2. Prerequisites
 3. How to Install
 4. .env Configuration
-5. Project Structure
-6. Interfaces - types, fixtures - helpers created
-7. how to run the Tests
+5. adding allure
+6. Project Structure
+7. Interfaces - types, fixtures - helpers created
+8. how to run the Tests
 
 ## Project Description
 
@@ -37,6 +38,28 @@ npx playwright install
 Install dotenv
 ```bash
 npm install dotenv --save-dev
+```
+
+## Adding Allure
+Install Allure for reporting
+```bash
+npm install --save-dev allure-playwright allure-commandline
+```
+
+open **playwright.config.ts** and search for **reporter** command line and add
+```bash
+['allure-playwright', { outputFolder: 'allure-results' }]
+```
+at the end and add allure-results and allure-report into the .gitignore file
+
+### run allure report
+after run the tests execute:
+```bash 
+npx allure generate allure-results --clean -o allure-report
+```
+and then
+```bash
+npx allure open allure-report
 ```
 
 ## Project Structure
