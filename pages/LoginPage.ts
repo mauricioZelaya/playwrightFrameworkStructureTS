@@ -1,25 +1,26 @@
 import {Page, Locator } from '@playwright/test'
+import { BasePage } from './BasePage';
+import { ILoginCredentials } from '../types';
 
-export class LoginPage {
-    readonly page: Page;
-    readonly emailImput: Locator;
-    readonly passwordInput: Locator;
-    readonly loginButton: Locator;
+export class LoginPage extends BasePage{
+    private readonly emailInput: Locator;
+    private readonly passwordInput: Locator;
+    private readonly loginButton: Locator;
 
     constructor(page: Page) {
-        this.page = page;
-        this.emailImput = page.getByPlaceholder('email@example.com');
+        super(page);
+        this.emailInput = page.getByPlaceholder('email@example.com');
         this.passwordInput = page.getByPlaceholder('enter your passsword');
         this.loginButton = page.getByRole ('button', {name: 'login'})
     }
 
     async goto() {
-    await this.page.goto('/client/#/auth/login');
+    await super.goto('/client/#/auth/login');
   }
 
-  async login(email: string, password: string) {
-    await this.emailImput.fill(email);
-    await this.passwordInput.fill(password);
+  async login(loginCredentials: ILoginCredentials) {
+    await this.emailInput.fill(loginCredentials.email);
+    await this.passwordInput.fill(loginCredentials.password);
     await this.loginButton.click();
   }
 
